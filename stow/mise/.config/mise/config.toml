@@ -1,0 +1,11 @@
+# Termux mise configuration.
+# Language runtimes (Node, Python, Bun, etc.) are installed with Termux `pkg`
+# because mise's prebuilt glibc builds do not run reliably on Android/bionic.
+# Add per-project tools here or in a project mise.toml only when they support Android.
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+idiomatic_version_file_disable_files = ["node:package.json"]
+auto_install = false
+not_found_auto_install = false
+activate_aggressive = true

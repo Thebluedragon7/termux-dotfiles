@@ -1,0 +1,7 @@
+# Copy this file to ~/.config/zsh/local.zsh for untracked, phone-specific settings.
+# local.zsh is gitignored and sourced by .zshenv for every zsh invocation.
+#
+# Examples:
+# export EDITOR=nano
+# export PAGER=less
+# path+=("$HOME/some/extra/bin")

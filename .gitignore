@@ -1,0 +1,16 @@
+# Untracked machine-specific zsh overrides and secrets
+stow/zsh/.config/zsh/local.zsh
+.env
+.env.*
+*.key
+*.pem
+
+# Never track app state, credentials, or logs
+*.db
+*.db-*
+*.log
+
+# Editor and OS clutter
+.DS_Store
+*~
+*.swp
