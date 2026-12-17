@@ -7,11 +7,14 @@ dotfiles because Termux uses a bionic userland under `$PREFIX` rather than `/usr
 ## Layout
 
 ```text
+scripts/
+  apply-termux.sh
+termux/
+  termux.properties
 stow/
   git/.gitconfig
   mise/.config/mise/config.toml
   starship/.config/starship.toml
-  termux/.termux/termux.properties
   zsh/.hushlogin
   zsh/.zshenv
   zsh/.zshrc
@@ -50,6 +53,18 @@ stow --verbose --no-folding -d stow -t "$HOME" zsh
 Replace `zsh` with `starship`, `mise`, or `git` for the other packages. Do not
 use `--adopt` or wildcard package lists.
 
+## Termux app properties
+
+Termux refuses to load `~/.termux/termux.properties` when it is a symlink
+(termux/termux-app#4157), so this file is copied rather than Stow-managed:
+
+```sh
+"$HOME/termux-dotfiles/scripts/apply-termux.sh"
+```
+
+Edit `termux/termux.properties` in the repo, then re-run the script to copy it
+into place and call `termux-reload-settings`.
+
 ## Notes
 
 - **mise:** activated in zsh, but language runtimes (Node, Python, Bun, etc.)
@@ -59,9 +74,10 @@ use `--adopt` or wildcard package lists.
   of `.zshrc`, with syntax highlighting last.
 - **Greeting:** `~/.hushlogin` suppresses the default Termux MOTD; interactive
   login shells print the custom Blue Dragon greeting from `.zshrc`.
-- **Termux extra keys:** `termux.properties` defines two extra-key rows for the
-  Termux app (ESC/…/PGUP and TAB/CTRL/ALT/arrows/…). Acode's terminal has its own
-  key UI and is unaffected.
+- **Termux extra keys:** `termux/termux.properties` defines two extra-key rows
+  for the Termux app (ESC/…/PGUP and TAB/CTRL/ALT/arrows/…). It must be deployed
+  with `scripts/apply-termux.sh`, not Stow. Acode's terminal has its own key UI
+  and is unaffected; extra keys can be toggled with Volume Up + K in Termux.
 - **Starship:** based on the Arch config with Nerd Font icons. The Android-only
   battery module was removed because `/sys/class/power_supply/BAT*` does not exist.
 - **Font:** Termux uses `~/.termux/font.ttf` (Fira Code Nerd Font Mono is installed
