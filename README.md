@@ -11,6 +11,8 @@ stow/
   git/.gitconfig
   mise/.config/mise/config.toml
   starship/.config/starship.toml
+  termux/.termux/termux.properties
+  zsh/.hushlogin
   zsh/.zshenv
   zsh/.zshrc
   zsh/.config/zsh/local.zsh.example
@@ -55,6 +57,11 @@ use `--adopt` or wildcard package lists.
   under Android/bionic. Add project-level tools only when they support Android.
 - **zsh plugins:** autosuggestions and syntax highlighting are sourced at the end
   of `.zshrc`, with syntax highlighting last.
+- **Greeting:** `~/.hushlogin` suppresses the default Termux MOTD; interactive
+  login shells print the custom Blue Dragon greeting from `.zshrc`.
+- **Termux extra keys:** `termux.properties` defines two extra-key rows for the
+  Termux app (ESC/…/PGUP and TAB/CTRL/ALT/arrows/…). Acode's terminal has its own
+  key UI and is unaffected.
 - **Starship:** based on the Arch config with Nerd Font icons. The Android-only
   battery module was removed because `/sys/class/power_supply/BAT*` does not exist.
 - **Font:** Termux uses `~/.termux/font.ttf` (Fira Code Nerd Font Mono is installed

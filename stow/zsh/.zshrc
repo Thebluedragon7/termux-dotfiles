@@ -1,5 +1,10 @@
 # ~/.zshrc — interactive zsh configuration for Termux.
 
+# Custom login greeting (the default Termux MOTD is suppressed by ~/.hushlogin).
+if [[ -o login && -t 0 ]]; then
+  print -r -- $'\e[1;36mWelcome to the dragon\'s nest, Blue Dragon.\e[0m'
+fi
+
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 ZSH_THEME=""
 DISABLE_AUTO_UPDATE="true"
