@@ -75,9 +75,11 @@ into place and call `termux-reload-settings`.
 - **Greeting:** `~/.hushlogin` suppresses the default Termux MOTD; interactive
   login shells print the custom Blue Dragon greeting from `.zshrc`.
 - **Termux extra keys:** `termux/termux.properties` defines two extra-key rows
-  for the Termux app (ESC/…/PGUP and TAB/CTRL/ALT/arrows/…). It must be deployed
-  with `scripts/apply-termux.sh`, not Stow. Acode's terminal has its own key UI
-  and is unaffected; extra keys can be toggled with Volume Up + K in Termux.
+  for the Termux app (ESC/…/PGUP and TAB/CTRL/ALT/SHIFT/arrows/PGDN), with
+  swipe-up popups for `/` (`|`) and `-` (`_`). `CAPS_LOCK` is not a supported
+  Termux extra key. This file must be deployed with `scripts/apply-termux.sh`,
+  not Stow. Acode's terminal has its own key UI and is unaffected; extra keys
+  can be toggled with Volume Up + K in Termux.
 - **Starship:** based on the Arch config with Nerd Font icons. The Android-only
   battery module was removed because `/sys/class/power_supply/BAT*` does not exist.
 - **Font:** Termux uses `~/.termux/font.ttf` (Fira Code Nerd Font Mono is installed
