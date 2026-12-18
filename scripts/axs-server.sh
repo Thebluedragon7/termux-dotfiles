@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/sh
 set -eu
 
-PORT="${AXS_PORT:-8768}"
+PORT="${AXS_PORT:-8767}"
 CACHE_DIR="$HOME/.cache/axs"
 PIDFILE="$CACHE_DIR/server-$PORT.pid"
 LOGFILE="$CACHE_DIR/server-$PORT.log"

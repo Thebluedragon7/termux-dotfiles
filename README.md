@@ -68,9 +68,8 @@ into place and call `termux-reload-settings`.
 
 ## AcodeX / axs
 
-The AcodeX plugin needs the `axs` server running in Termux. Port `8767` is
-occupied/filtered on this device (`axs` reports it in use and connections time
-out), so use **8768**:
+The AcodeX plugin needs the `axs` server running in Termux. The helper uses the
+default port **8767**:
 
 ```sh
 "$HOME/termux-dotfiles/scripts/axs-server.sh" start   # background server
@@ -78,8 +77,10 @@ out), so use **8768**:
 "$HOME/termux-dotfiles/scripts/axs-server.sh" stop
 ```
 
-In AcodeX, set the port to `8768` in its plugin settings or enter it when
-opening a terminal. `AXS_PORT` overrides the port if needed.
+In AcodeX, set **Terminal Backend** to `axs` and the port to `8767`. Acode's
+own built-in terminal backend (Alpine) can also hold 8767 while it is running;
+if that happens, close/disable the built-in backend or run the external server
+on another port, e.g. `AXS_PORT=8768 ... start`, and match the plugin port.
 
 Acode's editor cannot open Termux's private `$HOME` directly because Android
 isolates app storage. Projects meant for Acode's file browser must live in
