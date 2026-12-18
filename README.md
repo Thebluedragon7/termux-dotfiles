@@ -9,6 +9,7 @@ dotfiles because Termux uses a bionic userland under `$PREFIX` rather than `/usr
 ```text
 scripts/
   apply-termux.sh
+  axs-server.sh
 termux/
   termux.properties
 stow/
@@ -64,6 +65,27 @@ Termux refuses to load `~/.termux/termux.properties` when it is a symlink
 
 Edit `termux/termux.properties` in the repo, then re-run the script to copy it
 into place and call `termux-reload-settings`.
+
+## AcodeX / axs
+
+The AcodeX plugin needs the `axs` server running in Termux. Port `8767` is
+occupied/filtered on this device (`axs` reports it in use and connections time
+out), so use **8768**:
+
+```sh
+"$HOME/termux-dotfiles/scripts/axs-server.sh" start   # background server
+"$HOME/termux-dotfiles/scripts/axs-server.sh" status
+"$HOME/termux-dotfiles/scripts/axs-server.sh" stop
+```
+
+In AcodeX, set the port to `8768` in its plugin settings or enter it when
+opening a terminal. `AXS_PORT` overrides the port if needed.
+
+Acode's editor cannot open Termux's private `$HOME` directly because Android
+isolates app storage. Projects meant for Acode's file browser must live in
+shared storage, e.g. `~/storage/shared/projects` (Acode path
+`/storage/emulated/0/projects`). The dotfiles repo stays in `$HOME` because
+Stow needs symlinks and executable permissions.
 
 ## Notes
 
